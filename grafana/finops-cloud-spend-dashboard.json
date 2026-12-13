@@ -1,0 +1,30 @@
+{
+  "title": "Azure Enterprise FinOps Cloud Spend & Optimization",
+  "uid": "azure-finops-exec",
+  "schemaVersion": 39,
+  "version": 1,
+  "tags": ["finops", "azure-cost", "aks", "optimization"],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Monthly Cloud Spend vs Budget ($ USD)",
+      "type": "gauge",
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 0 },
+      "targets": [{ "expr": "sum(azure_cost_management_actual_usd)", "legendFormat": "MTD Spend" }]
+    },
+    {
+      "id": 2,
+      "title": "AKS Namespace Cost Allocation (Daily $)",
+      "type": "barchart",
+      "gridPos": { "h": 8, "w": 16, "x": 8, "y": 0 },
+      "targets": [{ "expr": "sum by (namespace) (kubecost_namespace_total_cost)", "legendFormat": "{{namespace}}" }]
+    },
+    {
+      "id": 3,
+      "title": "Quarterly & Annual Spend Forecast Trend",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 8 },
+      "targets": [{ "expr": "sum by (cost_center) (azure_cost_management_forecast_usd)", "legendFormat": "{{cost_center}}" }]
+    }
+  ]
+}

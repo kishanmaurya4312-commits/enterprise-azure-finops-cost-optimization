@@ -1,0 +1,5 @@
+subscription_id       = "00000000-0000-0000-0000-000000000000"
+resource_group_name   = "rg-finops-governance-prod"
+location              = "eastus2"
+monthly_budget_amount = 25000
+finops_alert_emails   = ["finops-leads@enterprise-prod.example.com"]

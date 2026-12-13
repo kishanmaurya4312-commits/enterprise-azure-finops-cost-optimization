@@ -1,0 +1,20 @@
+name: Infracost Terraform FinOps PR Check
+
+on:
+  pull_request:
+    paths:
+      - "terraform/**"
+
+jobs:
+  infracost:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Infracost
+        uses: infracost/actions/setup@v3
+        with:
+          api-key: ${{ secrets.INFRACOST_API_KEY }}
+      - name: Generate Infracost Diff & Post PR Comment
+        run: |
+          infracost breakdown --config-file infracost/infracost.yml --format json --out-file /tmp/infracost.json
+          infracost output --path /tmp/infracost.json --format table

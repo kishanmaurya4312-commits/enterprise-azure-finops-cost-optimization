@@ -1,0 +1,18 @@
+# Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# FinOps Reports & Exports
+reports/
+*.csv
+*.xlsx
+
+# Python & OS
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

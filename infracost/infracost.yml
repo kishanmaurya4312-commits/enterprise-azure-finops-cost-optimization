@@ -1,0 +1,6 @@
+version: 0.1
+projects:
+  - path: terraform/finops-governance
+    name: finops-governance-prod
+    terraform_var_files:
+      - terraform.tfvars.example
